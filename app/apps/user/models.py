@@ -1,5 +1,5 @@
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from typing import Annotated, ClassVar
 
 from beanie import Indexed, Insert, Update, before_event
@@ -10,17 +10,16 @@ from app.core.auth.password_generator import make_password, verify_password
 from app.libs.beanie_odm_ext.document_repository import DocumentRepository
 
 
-class UserRoles(str, Enum):
-    super_user = "superuser"
-    user = "user"
-
-
 class User(DocumentRepository):
+    class Roles(StrEnum):
+        super_user = "superuser"
+        user = "user"
+
     name: str | None | None = Field(max_length=200, default=None)
     email: Annotated[EmailStr, Indexed(unique=True)] = Field(max_length=200)
     password: str = Field(max_length=200)
     verified: bool = False
-    roles: UserRoles = UserRoles.user.value
+    role: Roles = Roles.user
     created: datetime = Field(default_factory=datetime.now)
     updated: datetime = Field(default_factory=datetime.now)
 

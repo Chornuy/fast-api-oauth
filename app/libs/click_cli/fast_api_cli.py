@@ -44,7 +44,7 @@ class FastAPICli(MultiCommandBase):
             Any: command response
         """
         fastapi_obj = ctx.find_object(FastAPI)
-        async with LifespanManager(fastapi_obj) as manager:
+        async with LifespanManager(fastapi_obj, startup_timeout=30.0) as manager:
             ctx.obj = manager
             rv = await super().invoke(ctx)
         return rv

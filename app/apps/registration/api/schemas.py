@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, Field, model_validator
+from pydantic import BaseModel, EmailStr, Field, field_serializer, model_validator
 
 from app.core.pydantic.fields import PasswordSecret
 
@@ -9,6 +9,13 @@ class UserEmailScheme(BaseModel):
 
 class PasswordSchemeMixin(BaseModel):
     password: PasswordSecret = Field(min_length=8, max_length=20, alias="password1")
+
+    @field_serializer("password", when_used="always")
+    def _serialize_password(self, value: PasswordSecret) -> str:
+        return str(value)
+
+
+class PasswordConfirmSchemeMixin(PasswordSchemeMixin):
     password2: PasswordSecret = Field(min_length=8, max_length=20)
 
     @model_validator(mode="after")
@@ -26,7 +33,7 @@ class PasswordSchemeMixin(BaseModel):
         return self
 
 
-class UserRegistrationScheme(UserEmailScheme, PasswordSchemeMixin):
+class UserRegistrationScheme(UserEmailScheme, PasswordConfirmSchemeMixin):
     pass
 
 

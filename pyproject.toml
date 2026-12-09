@@ -16,7 +16,6 @@ dependencies = [
     "fastapi-mail",
     "itsdangerous",
     "bcrypt==4.0.1",
-    "passlib[bcrypt]",
     "python-jose[cryptography]",
     "python-multipart",
     "pyotp",
@@ -25,7 +24,8 @@ dependencies = [
     "typing-extensions",
     "pytest-env",
     "fastapi-pagination>=0.15.14",
-    "fastapi-filter>=2.0.0",
+    "fastapi-filters>=0.5.0",
+    "pwdlib>=0.4.2",
 ]
 
 # ==== Dependency Groups ====

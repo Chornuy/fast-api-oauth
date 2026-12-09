@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # Project config
-    DEBUG: bool = True
+    DEBUG: bool = False
     # Secret key
     # to get a string like this run:
     # openssl rand -hex 32

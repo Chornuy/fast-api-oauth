@@ -8,7 +8,7 @@ from app.libs.utils.datetime import datetime_from_epoch
 
 class UserTokenManager(RefreshTokenManager):
     @staticmethod
-    async def transform_token(token: AccessToken) -> User:
+    async def transform_token(token: AccessToken) -> User | None:
         """
 
         Args:
@@ -17,7 +17,11 @@ class UserTokenManager(RefreshTokenManager):
         Returns:
 
         """
-        return await User.repository.ger_user_by_email(token["username"])
+        email = token.get("username")
+        if not email:
+            return None
+
+        return await User.repository.ger_user_by_email(email)
 
     @staticmethod
     async def is_blacklisted(token: Token) -> None:

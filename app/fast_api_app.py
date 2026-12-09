@@ -4,9 +4,11 @@ from logging.config import dictConfig
 
 from fastapi import FastAPI
 from fastapi_pagination import add_pagination
+from starlette.status import HTTP_400_BAD_REQUEST
 
 from app.app_bootstrap import bootstrap
 from app.core.exception_handler.root import root_exception_handlers
+from app.core.exception_handler.validations import DataValidationError
 from app.core.middlewares.cors import setup_cors
 from app.libs.beanie_odm_ext.mongo_db import mongo_client_manager
 from app.libs.managment.conf import settings
@@ -38,6 +40,12 @@ app = FastAPI(
     lifespan=lifespan,
     user_middleware=[setup_cors()],
     exception_handlers=root_exception_handlers(),
+    responses={
+        HTTP_400_BAD_REQUEST: {
+            "model": DataValidationError,
+            "description": "Validation Error Response",
+        },
+    },
 )
 
 add_pagination(app)

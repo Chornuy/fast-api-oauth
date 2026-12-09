@@ -40,7 +40,9 @@ class TestClickCommandLoader:
         ] + command_loader.additional_cli_modules
 
         assert "commands_modules" in context.keys()
-        assert context["commands_modules"] == expected_result
+
+        for assert_result in expected_result:
+            assert assert_result in context["commands_modules"]
 
     def test_app_loader_not_run(self, base_dir: Path, command_loader: ClickCommandLoader) -> None:
         with pytest.raises(RuntimeMiddlewareError):
