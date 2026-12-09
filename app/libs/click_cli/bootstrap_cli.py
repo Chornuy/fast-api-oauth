@@ -49,8 +49,7 @@ class FastApiCliBootStrap(MultiCommandBase):
             Any: command response
         """
         fastapi_obj = ctx.find_object(FastAPI)
-
-        async with LifespanManager(fastapi_obj):
+        async with LifespanManager(fastapi_obj, startup_timeout=30.0):
             rv = await super().invoke(ctx)
         return rv
 

@@ -1,5 +1,6 @@
+from beanie import PydanticObjectId
 from fastapi.security import OAuth2PasswordBearer
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from app.apps.oauth.services.constants import TokenType
 from app.core.exceptions.validation import CustomValidationError
@@ -95,4 +96,5 @@ class TokenPair(BaseModel):
 
 
 class UserResponseScheme(BaseModel):
+    id: PydanticObjectId = Field(alias="_id")
     email: str

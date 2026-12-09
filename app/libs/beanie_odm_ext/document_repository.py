@@ -53,4 +53,4 @@ class DocumentRepositoryMeta(ModelMetaclass):
 
 
 class DocumentRepository(Document, metaclass=DocumentRepositoryMeta):
-    repository: ClassVar[BaseRepository] = BaseRepository()
+    repository: ClassVar[BaseRepository[Any]] = BaseRepository()

@@ -1,4 +1,4 @@
-from enum import Enum
+from enum import StrEnum
 from typing import Annotated  # type: ignore [attr-defined]
 from urllib.parse import urlencode
 
@@ -22,7 +22,7 @@ templates = Jinja2Templates(directory=templates_path)
 router = APIRouter()
 
 
-class ResponseTypeEnum(str, Enum):
+class ResponseTypeEnum(StrEnum):
     code = "code"
     token = "token"
 
