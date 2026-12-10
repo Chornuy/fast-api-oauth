@@ -1,8 +1,6 @@
-from passlib.context import CryptContext
 from pwdlib import PasswordHash
 from pwdlib.hashers.bcrypt import BcryptHasher
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 password_hash = PasswordHash((BcryptHasher(),))
 
 

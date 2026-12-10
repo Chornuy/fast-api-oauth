@@ -276,3 +276,7 @@ MailHog
 .coverage
 .provisions/docker/mongo/keyfile/keyfile
 .env
+
+# Local IDE / editor files
+.idea/
+.vscode/

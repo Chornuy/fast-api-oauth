@@ -1,9 +1,9 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class TokenType(str, Enum):
-    refresh_token: str = "refresh_token"
-    access_token: str = "access_token"
+class TokenType(StrEnum):
+    refresh_token = "refresh_token"
+    access_token = "access_token"
 
     @classmethod
     def has_value(cls, value: str) -> bool:

@@ -1,0 +1,150 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          version: latest-known
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+
+      - name: Ruff lint
+        run: uv run ruff check app
+
+      - name: Ruff format check
+        run: uv run ruff format --check app
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MONGO_DB_HOST: localhost
+      MONGO_DB_PORT: 27017
+      MONGO_DB_NAME: test_db
+      MONGO_DB_USER: ""
+      MONGO_DB_PASS: ""
+      MONGO_DB_AUTH_SOURCE: admin
+      MONGO_DB_REPLICA_SET: rs0
+      TESTING: "True"
+      SECRET_KEY: ci-secret-key
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          version: latest-known
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+
+      - name: Start MongoDB replica set
+        run: |
+          docker run -d --name mongo \
+            -p 27017:27017 \
+            mongo:8.0 --replSet rs0 --bind_ip_all
+
+          for attempt in $(seq 1 30); do
+            if docker exec mongo mongosh --quiet \
+              --eval 'db.runCommand({ ping: 1 }).ok' 2>/dev/null | grep -q 1; then
+              echo "MongoDB is accepting connections"
+              break
+            fi
+            sleep 2
+          done
+
+          docker exec mongo mongosh --quiet --eval '
+            try {
+              rs.status()
+            } catch (error) {
+              rs.initiate({
+                _id: "rs0",
+                members: [{ _id: 0, host: "localhost:27017" }]
+              })
+            }
+          '
+
+          for attempt in $(seq 1 30); do
+            if docker exec mongo mongosh --quiet \
+              --eval 'db.hello().isWritablePrimary' 2>/dev/null | grep -q true; then
+              echo "MongoDB replica set is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "MongoDB replica set did not become primary"
+          docker logs mongo
+          exit 1
+
+      - name: Run tests
+        run: uv run pytest app -q
+
+      - name: Show MongoDB logs
+        if: failure()
+        run: docker logs mongo
+
+  docker:
+    name: Build production image
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: .provisions/docker/fast-api/prod/Dockerfile
+          push: false
+          load: true
+          tags: fast-api-oauth:ci
+          build-args: |
+            APP_VERSION=ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test image import
+        run: |
+          docker run --rm --entrypoint python fast-api-oauth:ci \
+            -c "import app.fast_api_app; print('image import ok')"
