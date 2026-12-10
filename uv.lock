@@ -425,13 +425,11 @@ dependencies = [
     { name = "beanie" },
     { name = "email-validator" },
     { name = "fastapi" },
-    { name = "fastapi-filter" },
     { name = "fastapi-filters" },
     { name = "fastapi-mail" },
     { name = "fastapi-pagination" },
     { name = "httpx" },
     { name = "itsdangerous" },
-    { name = "passlib", extra = ["bcrypt"] },
     { name = "polyfactory" },
     { name = "pwdlib" },
     { name = "pydantic" },
@@ -467,13 +465,11 @@ requires-dist = [
     { name = "beanie", specifier = "==2.1.0" },
     { name = "email-validator" },
     { name = "fastapi" },
-    { name = "fastapi-filter", specifier = ">=2.0.0" },
     { name = "fastapi-filters", specifier = ">=0.5.0" },
     { name = "fastapi-mail" },
     { name = "fastapi-pagination", specifier = ">=0.15.14" },
     { name = "httpx" },
     { name = "itsdangerous" },
-    { name = "passlib", extras = ["bcrypt"] },
     { name = "polyfactory" },
     { name = "pwdlib", specifier = ">=0.4.2" },
     { name = "pydantic" },
@@ -515,19 +511,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/81/2d/ff8d91d7b564d464629a0fd50a4489c97fcb836ac230bf3a7269232a9b1f/fastapi-0.136.3.tar.gz", hash = "sha256:e487fae93ad408e6f47641ee4dfe389864fd7bec92e547ea8498fc13f43e83ab", size = 396410, upload-time = "2026-05-23T18:53:15.192Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e0/82/45359b62a067409bd929ae8a56b8ed13e5a8c8a61194b3c236920999ab83/fastapi-0.136.3-py3-none-any.whl", hash = "sha256:3d2a69bdf04b7e9f3afa292c3bc7a98816bbfafa10bc9b45f3f3700d2f761620", size = 117481, upload-time = "2026-05-23T18:53:16.924Z" },
-]
-
-[[package]]
-name = "fastapi-filter"
-version = "2.0.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "fastapi" },
-    { name = "pydantic" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/36/2e/84c313944d4d9195810e5ed920f231883b0b088b3ff528721e70ef9a8509/fastapi_filter-2.0.0.tar.gz", hash = "sha256:84157d83c52eb16f41f9b8e5bd054d9c9df87b63e23b843f6dbd5c84492ca47e", size = 9068, upload-time = "2024-05-07T19:14:00.587Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e4/1c/b13a5fdce5c496b0be3dc35a2b099210763e8bdd80b6b3c2881eadb18e93/fastapi_filter-2.0.0-py3-none-any.whl", hash = "sha256:14c2ae6819fa71e2db5b29f741fc1f829b14ccf12dce29630e7f87329e7e5cf9", size = 9770, upload-time = "2024-05-07T19:13:59.332Z" },
 ]
 
 [[package]]
@@ -877,20 +860,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d7/f1/e7a6dd94a8d4a5626c03e4e99c87f241ba9e350cd9e6d75123f992427270/packaging-26.2.tar.gz", hash = "sha256:ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661", size = 228134, upload-time = "2026-04-24T20:15:23.917Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/df/b2/87e62e8c3e2f4b32e5fe99e0b86d576da1312593b39f47d8ceef365e95ed/packaging-26.2-py3-none-any.whl", hash = "sha256:5fc45236b9446107ff2415ce77c807cee2862cb6fac22b8a73826d0693b0980e", size = 100195, upload-time = "2026-04-24T20:15:22.081Z" },
-]
-
-[[package]]
-name = "passlib"
-version = "1.7.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b6/06/9da9ee59a67fae7761aab3ccc84fa4f3f33f125b370f1ccdb915bf967c11/passlib-1.7.4.tar.gz", hash = "sha256:defd50f72b65c5402ab2c573830a6978e5f202ad0d984793c8dde2c4152ebe04", size = 689844, upload-time = "2020-10-08T19:00:52.121Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/a4/ab6b7589382ca3df236e03faa71deac88cae040af60c071a78d254a62172/passlib-1.7.4-py2.py3-none-any.whl", hash = "sha256:aa6bca462b8d8bda89c70b382f0c298a20b5560af6cbfa2dce410c0a2fb669f1", size = 525554, upload-time = "2020-10-08T19:00:49.856Z" },
-]
-
-[package.optional-dependencies]
-bcrypt = [
-    { name = "bcrypt" },
 ]
 
 [[package]]

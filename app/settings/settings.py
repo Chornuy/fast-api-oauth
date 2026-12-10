@@ -8,6 +8,8 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     # Project config
     DEBUG: bool = False
+    # Injected at image build time from the git tag; "dev" for local runs.
+    APP_VERSION: str = "dev"
     # Secret key
     # to get a string like this run:
     # openssl rand -hex 32

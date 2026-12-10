@@ -1,7 +1,5 @@
-from enum import Enum
-from typing import (
-    Annotated,  # type: ignore [attr-defined]
-)
+from enum import StrEnum
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import HTMLResponse
@@ -17,7 +15,7 @@ templates = Jinja2Templates(directory=templates_path)
 router = APIRouter()
 
 
-class ResponseTypeEnum(str, Enum):
+class ResponseTypeEnum(StrEnum):
     code = "code"
     token = "token"
 

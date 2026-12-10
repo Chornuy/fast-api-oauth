@@ -1,0 +1,33 @@
+# Version control and CI
+.git
+.github
+
+# IDE / editor
+.idea
+.vscode
+
+# Python environments and caches
+.venv
+venv
+ENV
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+.coverage.*
+htmlcov
+build
+dist
+*.egg-info
+
+# Local configuration and secrets
+.env
+
+# Local-only tooling and docs
+scripts
+docs
+os_requirements
+README*.md
+.provisions/docker/mongo/keyfile

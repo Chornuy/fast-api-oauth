@@ -86,9 +86,9 @@ class TestServicesIntegration:
         # 3. Assert Session Parameters (from @auto_session)
         assert spy_start_session.called
         _, session_kwargs = spy_start_session.call_args
-        assert (
-            session_kwargs.get("causal_consistency") is True
-        ), "causal_consistency=True was not passed from the decorator to start_session!"
+        assert session_kwargs.get("causal_consistency") is True, (
+            "causal_consistency=True was not passed from the decorator to start_session!"
+        )
 
         # 4. Assert Transaction Parameters (from @transaction.atomic)
         assert spy_start_transaction.called
@@ -117,9 +117,9 @@ class TestServicesIntegration:
         # 3. Assert Session Parameters (from @auto_session)
         assert spy_start_session.called
         _, session_kwargs = spy_start_session.call_args
-        assert (
-            session_kwargs.get("causal_consistency") is True
-        ), "causal_consistency=True was not passed from the decorator to start_session!"
+        assert session_kwargs.get("causal_consistency") is True, (
+            "causal_consistency=True was not passed from the decorator to start_session!"
+        )
 
         # 4. Assert Transaction Parameters (from @transaction.atomic)
         assert spy_start_transaction.called

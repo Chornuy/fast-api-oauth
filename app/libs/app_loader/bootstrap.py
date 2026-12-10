@@ -78,7 +78,7 @@ class ApplicationBootStrap:
 
             if not issubclass(pipeline_cls, BaseLoaderMiddleware):
                 raise NotInstanceOfBaseMiddlewareError(
-                    f"Got class {pipeline_cls.__class__} " f"that is not subclass of {BaseLoaderMiddleware.__class__}"
+                    f"Got class {pipeline_cls.__class__} that is not subclass of {BaseLoaderMiddleware.__class__}"
                 )
 
             self._loader_middlewares.append(pipeline_cls)

@@ -1,0 +1,9 @@
+.git
+.svn
+.cvs
+.hg
+README*.md
+!README*.md
+.pytest_cache
+docs
+os_requirements

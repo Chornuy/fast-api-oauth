@@ -1,6 +1,6 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class GrantTypeEnum(str, Enum):
+class GrantTypeEnum(StrEnum):
     refresh_token = "refresh_token"
     authorization_code = "authorization_code"
